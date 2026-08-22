@@ -1,4 +1,5 @@
 [build]
+  command   = "node scripts/apply-seo-foundation.cjs"
   publish   = "."
   functions = "netlify/functions"
 
@@ -54,7 +55,7 @@
 # Spanish site
 [[redirects]]
   from = "/es"
-  to   = "https://espanol.ai4websitedesign.com"
+  to   = "https://espanola.ai4websitedesign.com"
   status = 301
 
 [[edge_functions]]
