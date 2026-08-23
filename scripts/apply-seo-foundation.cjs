@@ -26,5 +26,8 @@ const schema={"@context":"https://schema.org","@graph":[{"@type":"Organization",
 const json=`<script id="ai4-seo-entity" type="application/ld+json">${JSON.stringify(schema)}</script>`;
 if(/<script id=["']ai4-seo-entity["'][\s\S]*?<\/script>/i.test(html)) html=html.replace(/<script id=["']ai4-seo-entity["'][\s\S]*?<\/script>/i,json); else html=html.replace(/<\/head>/i,`${json}\n</head>`);
 fs.writeFileSync(file,html,'utf8');
+fs.writeFileSync('robots.txt','User-agent: *\nAllow: /\nDisallow: /studio\nDisallow: /preview\nDisallow: /ai4-design-studio.html\nDisallow: /ai4-design-studio-preview.html\nDisallow: /platinum-preview.html\nDisallow: /thankyou.html\nDisallow: /.netlify/\n\nSitemap: https://ai4websitedesign.com/sitemap.xml\n','utf8');
+fs.writeFileSync('sitemap.xml','<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n  <url><loc>https://ai4websitedesign.com/</loc></url>\n</urlset>\n','utf8');
 for(const required of [origin,spanish,description,'ai4-seo-entity']) if(!html.includes(required)) throw new Error(`SEO foundation missing ${required}`);
-console.log('[ai4-website-seo] PASS — canonical, metadata, entity graph and en/es hreflang applied');
+for(const crawlFile of ['robots.txt','sitemap.xml']) if(!fs.existsSync(crawlFile)) throw new Error(`SEO crawl file missing ${crawlFile}`);
+console.log('[ai4-website-seo] PASS — canonical, metadata, entity graph, en/es hreflang and crawl controls applied');
